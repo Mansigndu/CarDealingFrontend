@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Agbalumo&display=swap');
+
+@import "tailwindcss";
+body{
+    font-family: "Agbalumo", system-ui;
+
+    overflow-x: hidden;
+    
+    background-image:url(/images/bg.jpeg);
+    
+    background-size:cover;
+    background-repeat:'no-repeat';
+    background-position: center;
+    min-Height:100vh
+ 
+
+}/* Outer box stays fixed */
+
+
+.slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Inner track moves */
+.slider-track {
+    display: flex;
+    gap: 25px;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+.slider-track:hover{
+    animation: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .slider-track {
+        gap: 15px;
+        animation: scroll 15s linear infinite;
+    }
+    body::-webkit-scrollbar {
+display: none; /* Hide scrollbar */
+}
+}
+
+@media (max-width: 480px) {
+    .slider-track {
+        gap: 10px;
+        animation: scroll 12s linear infinite;
+    }
+    body::-webkit-scrollbar {
+display: none; /* Hide scrollbar */
+}
+
+    .slideCard {
+        width: 200px;
+    }
+}
